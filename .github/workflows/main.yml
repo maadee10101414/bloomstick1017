@@ -1,0 +1,13 @@
+name: Build
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Create artifact
+      run: echo "test" > artifact.txt
+    - uses: actions/upload-artifact@v4
+      with:
+        name: my-artifact
+        path: artifact.txt
